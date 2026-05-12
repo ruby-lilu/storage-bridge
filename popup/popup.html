@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>Storage Bridge</h1>
+    <span class="version">v1.0</span>
+  </div>
+
+  <!-- Source Tab -->
+  <section class="section">
+    <label class="section-title">源标签页（当前页面）</label>
+    <div id="sourceTabInfo" class="tab-info">
+      <span class="tab-info-icon">&#128196;</span>
+      <span id="sourceTabTitle" class="tab-info-title"></span>
+      <span id="sourceTabUrl" class="tab-info-url"></span>
+    </div>
+    <input type="hidden" id="sourceTabId">
+    <input type="hidden" id="sourceOrigin">
+    <input type="hidden" id="sourceUrl">
+  </section>
+
+  <!-- Target Tabs -->
+  <section class="section">
+    <label class="section-title">目标标签页</label>
+    <div class="target-tab-list" id="targetTabList">
+      <div class="target-tab-empty">点击右侧按钮选择目标标签页</div>
+    </div>
+    <div class="domain-row" style="margin-top:6px;">
+      <button id="btnTargetTabs" class="btn-tab-select" type="button" title="从已打开标签页选择">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+      <span class="target-hint">点击选择或取消选择目标标签页（可多选）</span>
+    </div>
+  </section>
+
+  <!-- Storage Types -->
+  <section class="section">
+    <div class="section-title-row">
+      <label class="section-title">存储类型</label>
+      <div class="section-title-actions">
+        <button id="btnTypeAll" class="btn-text" type="button">全选</button>
+        <button id="btnTypeNone" class="btn-text" type="button">取消全选</button>
+      </div>
+    </div>
+    <div class="checkbox-group">
+      <label><input type="checkbox" id="chkLocalStorage" checked> localStorage</label>
+      <label><input type="checkbox" id="chkSessionStorage"> sessionStorage</label>
+      <label><input type="checkbox" id="chkCookies"> Cookies</label>
+    </div>
+  </section>
+
+  <!-- Key Selection -->
+  <section class="section" id="keySelectionSection">
+    <label class="section-title">Key 选择</label>
+    <div class="radio-group">
+      <label><input type="radio" name="keyMode" value="all" checked> 全部 keys</label>
+      <label><input type="radio" name="keyMode" value="specific"> 指定 keys</label>
+    </div>
+
+    <div id="keyListPanel" class="key-panel hidden">
+      <div class="key-panel-header">
+        <span class="key-panel-title">可选 keys</span>
+        <button id="btnLoadKeys" class="btn-load-keys" type="button">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+          加载 keys
+        </button>
+        <span id="keyLoading" class="key-loading hidden">加载中...</span>
+      </div>
+      <div id="keyListContainer" class="key-list-container">
+        <div class="key-empty">请先选择源标签页，再点击"加载 keys"</div>
+      </div>
+      <div id="keyListActions" class="key-list-actions hidden">
+        <button id="btnSelectAll" class="btn-text" type="button">全选</button>
+        <button id="btnSelectNone" class="btn-text" type="button">取消全选</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sync rule note -->
+  <div class="sync-note">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+    </svg>
+    同步规则：目标已有同名 key 则覆盖，否则新建
+  </div>
+
+  <button id="btnCopy" class="btn-copy" disabled>复制到目标标签页</button>
+
+  <div id="status" class="status">就绪</div>
+
+  <!-- Dropdowns -->
+  <div id="targetTabDropdown" class="tab-dropdown hidden"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
